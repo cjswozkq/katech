@@ -340,7 +340,7 @@ D1 = "3. 12.07 (월) Tutorials"
 # ① 오전 — Robustness Analysis and Evidence Strength (현장 사진)
 s = content_slide(D1, "Tutorial: From Scores to Evidence: Robust Evaluation of Foundation Models (Eftimov, Gjorgjevikj, Korošić Seljak). "
                       "관련 논문 : arXiv 2605.31142, 2608.24477.")
-header(s, "[오전] Robustness Analysis and Evidence Strength", 0.25, 1.02, size=16)
+header(s, "Robustness Analysis and Evidence Strength", 0.25, 1.02, size=16)
 meta(s, "From Scores to Evidence · Ana Gjorgjevikj (Jožef Stefan Institute) · 09:35 – 10:10 · Darling Harbour Theatre", 0.5, 1.4)
 chk = [("DS · Dataset-composition Stability", "중복 데이터셋을 빼고 구성을 바꿔도 모델 순위가 유지되는가"),
        ("RS · Ranking-scheme Stability", "Mean · Borda 등 집계 방식(ranking scheme)을 바꿔도 순위가 유지되는가"),
@@ -365,7 +365,7 @@ bullets(s, ["MTEB 분석 (5 languages × 9 tasks, 230+ languages 결과 공개) 
 UQNOTE = ("Tutorial: Uncertainty Quantification: From Detecting LLM Hallucinations to Strengthening Reasoning and AI Agents "
           "(Shelmanov, Fadeeva, Panov). 원본 : sites.google.com/view/neurips2026-uncertainty")
 s = content_slide(D1, UQNOTE)
-header(s, "[오전] Probing Internal States and LM-Polygraph", 0.25, 1.02, size=16)
+header(s, "Probing Internal States and LM-Polygraph", 0.25, 1.02, size=16)
 meta(s, "Uncertainty Quantification Tutorial · Ekaterina Fadeeva · 10:30 – 10:55 · Grand Ballroom B2 – B3", 0.5, 1.4)
 y = two_images(s, "p113.jpg", "p121.jpg", None, None)
 header(s, "주요 내용", 0.25, y + 0.02, size=14)
@@ -378,7 +378,7 @@ bullets(s, [
 
 # ②-b 오전 — Stronger and more efficient reasoning
 s = content_slide(D1, UQNOTE)
-header(s, "[오전] Uncertainty for Stronger and More Efficient Reasoning", 0.25, 1.02, size=16)
+header(s, "Uncertainty for Stronger and More Efficient Reasoning", 0.25, 1.02, size=16)
 meta(s, "Uncertainty Quantification Tutorial · Artem Shelmanov · 10:55 – 11:25 · Grand Ballroom B2 – B3", 0.5, 1.4)
 y = two_images(s, "p133.jpg", "p139.jpg", None, None)
 header(s, "주요 내용", 0.25, y + 0.02, size=14)
@@ -392,7 +392,7 @@ bullets(s, [
 # ② 오전 — Uncertainty in AI Agents
 s = content_slide(D1, "Tutorial: Uncertainty Quantification: From Detecting LLM Hallucinations to Strengthening Reasoning and AI Agents "
                       "(Shelmanov, Fadeeva, Panov). 원본 : sites.google.com/view/neurips2026-uncertainty")
-header(s, "[오전] Uncertainty in AI Agents", 0.25, 1.02, size=16)
+header(s, "Uncertainty in AI Agents", 0.25, 1.02, size=16)
 meta(s, "Uncertainty Quantification Tutorial · Artem Shelmanov · 11:25 – 11:50 · Grand Ballroom B2 – B3", 0.5, 1.4)
 y = two_images(s, "p172.jpg", "p184.jpg", None, None)
 header(s, "주요 내용", 0.25, y + 0.02, size=14)
@@ -426,7 +426,7 @@ bullets(s, ["12.08 ~ 12.11 참석 세션 중 슬라이드 이미지가 공개·�
 # =====================================================================
 # 양식 (숨김) — 일자별 발표 추가용
 s = content_slide("N. 12.0X (요일) 세션 구분", "숨김 슬라이드 : 복사해서 새 발표 슬라이드로 사용 (숨기기 해제). 하루 최대 4장.")
-header(s, "[오전/오후] 발표 제목 — 한 줄 요약", 0.25, 1.02, size=16)
+header(s, "발표 제목 — 한 줄 요약", 0.25, 1.02, size=16)
 meta(s, "세션명 · 발표자 · 시간 · 장소", 0.5, 1.4)
 for i in range(2):
     box(s, 0.65 + i * 4.5, 1.72, 4.2, 2.36, "원본 슬라이드 이미지 (없으면 삭제)", fill=LGRAY, line=BORDER, size=10,
