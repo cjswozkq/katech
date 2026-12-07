@@ -298,12 +298,12 @@ bullets(s, ["박종기 (한국자동차연구원)"], 0.45, 3.77, 9.1, 0.35, size
 header(s, "학회 참석 일정 (2026.12.07 ~ 12.11)", 0.25, 4.2)
 table(s, [
     ["일자", "주요 내용", "보고서"],
-    ["12.07 (월)", "Tutorials — From Scores to Evidence · Uncertainty Quantification", "3장"],
+    ["12.07 (월)", "From Scores to Evidence · Uncertainty Quantification · From Heuristics to Guarantees", "3장"],
     ["12.08 (화)", "(추가 예정)", ""],
     ["12.09 (수)", "(추가 예정)", ""],
     ["12.10 (목)", "(추가 예정)", ""],
     ["12.11 (금)", "(추가 예정)", ""],
-], 0.65, 4.65, 8.7, [1.3, 6.2, 1.2], rowh=0.33, size=10, aligns=["ctr", "l", "ctr"])
+], 0.65, 4.65, 8.7, [1.2, 6.5, 1.0], rowh=0.33, size=10, aligns=["ctr", "l", "ctr"])
 s.notes_slide.notes_text_frame.text = "12.08 이후 일정은 참석 후 표에 채워 넣음. 일자별 상세는 '일자 구분' 슬라이드부터 이어짐."
 
 # ---------------------------------------------------------------------
@@ -361,6 +361,34 @@ bullets(s, ["MTEB 분석 (5 languages × 9 tasks, 230+ languages 결과 공개) 
             "**안정적으로 보이는 순위도 근거가 부족** → Need a single number? 쓰던 ranking scheme을 유지하되 **DS·RS를 함께 보고**"],
         0.45, 6.25, 9.1, 0.7, size=10.5)
 
+# ②-a 오전 — Probing internal states and LM-Polygraph
+UQNOTE = ("Tutorial: Uncertainty Quantification: From Detecting LLM Hallucinations to Strengthening Reasoning and AI Agents "
+          "(Shelmanov, Fadeeva, Panov). 원본 : sites.google.com/view/neurips2026-uncertainty")
+s = content_slide(D1, UQNOTE)
+header(s, "[오전] Probing Internal States and LM-Polygraph", 0.25, 1.02, size=16)
+meta(s, "Uncertainty Quantification Tutorial · Ekaterina Fadeeva · 10:30 – 10:55 · Grand Ballroom B2 – B3", 0.5, 1.4)
+y = two_images(s, "p113.jpg", "p121.jpg", None, None)
+header(s, "주요 내용", 0.25, y + 0.02, size=14)
+bullets(s, [
+    "**RAUQ** (ICML 2026) : hallucination 순간 일부 attention head의 ‘previous token’ attention이 떨어짐 → training-free, forward pass 1번으로 점수화",
+    "**Supervised detectors** : LLM-as-a-judge(GPT-4o)로 claim 단위 라벨 → frozen LLM의 hidden states · attention → linear probe · MLP · UQ head (≤ 100M)",
+    "**UHead** : PR-AUC 0.660 (supervised baseline 0.530, unsupervised CCP 0.490), domain · language가 바뀌어도 성능 유지",
+    "**LM-Polygraph** : 40+ UQ methods를 unified API로 제공 (HuggingFace · vLLM · API models) → Choosing a UQ method in practice : access · sampling budget · annotated data 유무로 선택",
+], 0.45, y + 0.4, 9.1, 6.95 - (y + 0.4), size=10.5)
+
+# ②-b 오전 — Stronger and more efficient reasoning
+s = content_slide(D1, UQNOTE)
+header(s, "[오전] Uncertainty for Stronger and More Efficient Reasoning", 0.25, 1.02, size=16)
+meta(s, "Uncertainty Quantification Tutorial · Artem Shelmanov · 10:55 – 11:25 · Grand Ballroom B2 – B3", 0.5, 1.4)
+y = two_images(s, "p133.jpg", "p139.jpg", None, None)
+header(s, "주요 내용", 0.25, y + 0.02, size=14)
+bullets(s, [
+    "**Preventing overthinking** : checkpoint마다 forced answer로 uncertainty 추정 → 확신하면 즉시 답 (MATH-500 reasoning token 29 ~ 44.5% 절감)",
+    "**BELT** : frozen LLM hidden state probe로 ‘지금 멈춰도 맞나’ 예측 → 52% 절감 · 정확도 손실 없음 (A correct answer can disappear with more reasoning)",
+    "**ReDAct** : Start small, switch to a larger LLM when uncertain → ALFWorld success 80.8% (GPT-5.2 only 78.3%), 15% deferral, cost −64%",
+    "**TTC scaling** : ReProbe로 PRM 대체, uncertain step에서만 branching → **ThinkBooster** toolkit (OpenAI-compatible endpoint) 공개",
+], 0.45, y + 0.4, 9.1, 6.95 - (y + 0.4), size=10.5)
+
 # ② 오전 — Uncertainty in AI Agents
 s = content_slide(D1, "Tutorial: Uncertainty Quantification: From Detecting LLM Hallucinations to Strengthening Reasoning and AI Agents "
                       "(Shelmanov, Fadeeva, Panov). 원본 : sites.google.com/view/neurips2026-uncertainty")
@@ -387,11 +415,13 @@ header(s, "연구 활용 방안 (검토)", 0.25, 2.35)
 table(s, [
     ["12.07 발표 내용", "활용 방향"],
     ["Robustness Analysis (DS · RS, Evidence Strength)", "인지 성능 비교 시 시나리오 구성·집계 방식을 바꿔도 결론이 유지되는지 함께 보고"],
+    ["Probing (RAUQ · UHead), LM-Polygraph", "인지 모델 내부 신호(feature · attention)로 오인식 구간을 탐지하는 가벼운 probe 검토"],
+    ["ReDAct (start small, switch when uncertain)", "평상시 경량 모델, 불확실할 때만 고성능 모델·정밀 판단으로 넘기는 구조"],
     ["Uncertainty in AI Agents (Bayesian fusion · control)", "인지 모델 uncertainty로 위험 구간 표시, 실차·HIL 재시험은 기대 이득이 클 때만"],
 ], 0.45, 2.8, 9.1, [3.6, 5.5], rowh=0.55, size=10, aligns=["l", "l"])
-header(s, "향후 계획", 0.25, 4.65)
-bullets(s, ["12.08 ~ 12.11 참석 세션 중 슬라이드 이미지가 있는 발표를 일자별 최대 4장으로 추가하고, 활용 방안을 보완"],
-        0.45, 5.05, 9.1, 0.4, size=11)
+header(s, "향후 계획", 0.25, 5.75)
+bullets(s, ["12.08 ~ 12.11 참석 세션 중 슬라이드 이미지가 공개·확보된 발표를 일자별 최대 4장으로 추가하고, 활용 방안을 보완"],
+        0.45, 6.15, 9.1, 0.4, size=11)
 
 # =====================================================================
 # 양식 (숨김) — 일자별 발표 추가용
