@@ -334,75 +334,90 @@ bullets(s, ["Evaluation reliability, Uncertainty Quantification, AI Agents 등 �
 
 
 # =====================================================================
-# 3. 12.07 (월) Day 1 — 하루 최대 4장, 슬라이드 이미지가 있는 발표만
+# 3. 12.07 (월) Day 1 — 하루 최대 4장, 카메라로 찍은 슬라이드 사진만
 D1 = "3. 12.07 (월) Tutorials"
+PH = "/tmp/claude-0/s/383085449531/scratchpad/rep/photos/"
 
-# ① 오전 — Robustness Analysis and Evidence Strength (현장 사진)
-s = content_slide(D1, "Tutorial: From Scores to Evidence: Robust Evaluation of Foundation Models (Eftimov, Gjorgjevikj, Korošić Seljak). "
-                      "관련 논문 : arXiv 2605.31142, 2608.24477.")
-header(s, "Robustness Analysis and Evidence Strength", 0.25, 1.02, size=16)
-meta(s, "From Scores to Evidence · Ana Gjorgjevikj (Jožef Stefan Institute) · 09:35 – 10:10 · Darling Harbour Theatre", 0.5, 1.4)
-chk = [("DS · Dataset-composition Stability", "중복 데이터셋을 빼고 구성을 바꿔도 모델 순위가 유지되는가"),
-       ("RS · Ranking-scheme Stability", "Mean · Borda 등 집계 방식(ranking scheme)을 바꿔도 순위가 유지되는가"),
-       ("Evidence Strength Score", "데이터셋 수와 다양성으로 결론의 신뢰도를 점수화")]
-for i, (h, b) in enumerate(chk):
-    head_box(s, 0.45, 1.75 + i * 0.93, 5.0, 0.83, h, [b], body_size=10)
-picture(s, PHOTO, 5.65, 1.75, w=3.9, h=2.925)
-header(s, "A decision rule that needs no SCT / MCDM knowledge", 0.25, 4.62, size=14)
-rules = [("DS ✓ + RS ✓", "**Full robustness** — 데이터셋·집계 방식을 바꿔도 순위 유지 → 순위가 높으면 가장 강한 추천", GREEN, LGREEN),
-         ("RS ✓ only", "**Conditional** — 집계 방식끼리는 일치하나 데이터셋 구성 안정성은 검증 불가", YELD, YEL),
-         ("Not applicable", "**No recommendation** — 그 태스크·도메인·언어의 벤치마크 데이터가 부족", MGRAY, LGRAY)]
-for i, (k, b, c, f) in enumerate(rules):
-    y = 5.02 + i * 0.4
-    box(s, 0.45, y, 1.35, 0.34, k, fill=c, size=10, color="FFFFFF", bold_first=True,
-        shape=MSO_SHAPE.ROUNDED_RECTANGLE, name="판정")
-    box(s, 1.9, y, 7.65, 0.34, b, fill=f, line=c, size=10, align=PP_ALIGN.LEFT, lw=0.75, hl=DARK)
-bullets(s, ["MTEB 분석 (5 languages × 9 tasks, 230+ languages 결과 공개) : 꾸준히 상위권인 모델은 일부뿐이고, 데이터셋이 적은 언어는 "
-            "**안정적으로 보이는 순위도 근거가 부족** → Need a single number? 쓰던 ranking scheme을 유지하되 **DS·RS를 함께 보고**"],
-        0.45, 6.25, 9.1, 0.7, size=10.5)
 
-# ②-a 오전 — Probing internal states and LM-Polygraph
+def two_photos(s, a, b, y=1.72, h=2.5, gap=0.2):
+    from PIL import Image as _I
+    wa = h * _I.open(PH + a).size[0] / _I.open(PH + a).size[1]
+    wb = h * _I.open(PH + b).size[0] / _I.open(PH + b).size[1]
+    x = (10 - (wa + wb + gap)) / 2
+    picture(s, PH + a, x, y, w=wa, h=h, name="현장 사진")
+    picture(s, PH + b, x + wa + gap, y, w=wb, h=h, name="현장 사진")
+    return y + h + 0.15
+
+
+RBNOTE = ("Tutorial: From Scores to Evidence: Robust Evaluation of Foundation Models (Eftimov, Gjorgjevikj, Korošić Seljak). "
+          "관련 논문 : arXiv 2605.31142, 2608.24477.")
 UQNOTE = ("Tutorial: Uncertainty Quantification: From Detecting LLM Hallucinations to Strengthening Reasoning and AI Agents "
           "(Shelmanov, Fadeeva, Panov). 원본 : sites.google.com/view/neurips2026-uncertainty")
-s = content_slide(D1, UQNOTE)
-header(s, "Probing Internal States and LM-Polygraph", 0.25, 1.02, size=16)
-meta(s, "Uncertainty Quantification Tutorial · Ekaterina Fadeeva · 10:30 – 10:55 · Grand Ballroom B2 – B3", 0.5, 1.4)
-y = two_images(s, "p113.jpg", "p121.jpg", None, None)
+
+# ① Robustness Analysis — 문제 정의와 검증 가능 범위
+s = content_slide(D1, RBNOTE)
+header(s, "Robustness Analysis and Evidence Strength", 0.25, 1.02, size=16)
+meta(s, "From Scores to Evidence · Ana Gjorgjevikj (Jožef Stefan Institute) · 09:35 – 10:10 · Darling Harbour Theatre", 0.5, 1.4)
+y = two_photos(s, "c1.jpg", "c5.jpg")
 header(s, "주요 내용", 0.25, y + 0.02, size=14)
 bullets(s, [
-    "**RAUQ** (ICML 2026) : hallucination 순간 일부 attention head의 ‘previous token’ attention이 떨어짐 → training-free, forward pass 1번으로 점수화",
-    "**Supervised detectors** : LLM-as-a-judge(GPT-4o)로 claim 단위 라벨 → frozen LLM의 hidden states · attention → linear probe · MLP · UQ head (≤ 100M)",
-    "**UHead** : PR-AUC 0.660 (supervised baseline 0.530, unsupervised CCP 0.490), domain · language가 바뀌어도 성능 유지",
-    "**LM-Polygraph** : 40+ UQ methods를 unified API로 제공 (HuggingFace · vLLM · API models) → Choosing a UQ method in practice : access · sampling budget · annotated data 유무로 선택",
+    "**What is missing** : ranking의 aggregation rule 민감도는 거의 측정되지 않고, 중복 데이터셋이 독립 근거로 계산되며, low-resource 평가는 1개 또는 소수의 중복 데이터셋에 의존",
+    "**This tutorial** : Ranking-scheme robustness · Dataset-composition robustness (cross-task consistency) · Evidence levels와 Evidence Strength Score",
+    "**How often can robustness be tested?** (MMTEB, 5 languages × 9 tasks) : Full (DS + RS)는 Bitext mining 5개 언어, Retrieval 4개 언어 수준 — English가 9개 task 중 5개로 가장 많음",
+    "대부분 task는 단일 · 비상관 데이터셋이라 **RS only**, Instruction reranking은 English만, multilabel은 Hindi 없음, reranking은 Spanish 없음 (coverage-limited)",
 ], 0.45, y + 0.4, 9.1, 6.95 - (y + 0.4), size=10.5)
 
-# ②-b 오전 — Stronger and more efficient reasoning
+# ② Robustness Analysis — 판단 규칙
+s = content_slide(D1, RBNOTE)
+header(s, "Robustness Analysis — A Decision Rule for Leaderboards", 0.25, 1.02, size=16)
+meta(s, "From Scores to Evidence · Ana Gjorgjevikj (Jožef Stefan Institute) · 09:35 – 10:10 · Darling Harbour Theatre", 0.5, 1.4)
+chk = [("DS · Dataset-composition Stability", "중복 데이터셋을 빼고 구성을 바꿔도 모델 순위가 유지되는가"),
+       ("RS · Ranking-scheme Stability", "Mean · Borda 등 ranking scheme을 바꿔도 순위가 유지되는가"),
+       ("Evidence Strength Score", "데이터셋 수와 다양성으로 결론의 신뢰도를 점수화")]
+for i, (h, b) in enumerate(chk):
+    head_box(s, 0.45, 1.75 + i * 0.93, 4.4, 0.83, h, [b], body_size=10)
+picture(s, PH + "c6.jpg", 5.05, 1.75, h=2.71, name="현장 사진")
+header(s, "판정과 해석", 0.25, 4.62, size=14)
+rules = [("DS ✓ + RS ✓", "**Full robustness** — 데이터셋·ranking scheme을 바꿔도 순위 유지 → 순위가 높으면 가장 강한 추천", GREEN, LGREEN),
+         ("RS ✓ only", "**Conditional** — ranking scheme끼리는 일치하나 데이터셋 구성 안정성은 검증 불가", YELD, YEL),
+         ("Not applicable", "**No recommendation** — 그 task · domain · language의 benchmark 데이터가 부족", MGRAY, LGRAY)]
+for i, (k, b, c, f) in enumerate(rules):
+    yy = 5.02 + i * 0.4
+    box(s, 0.45, yy, 1.35, 0.34, k, fill=c, size=10, color="FFFFFF", bold_first=True,
+        shape=MSO_SHAPE.ROUNDED_RECTANGLE, name="판정")
+    box(s, 1.9, yy, 7.65, 0.34, b, fill=f, line=c, size=10, align=PP_ALIGN.LEFT, lw=0.75, hl=DARK)
+bullets(s, ["**Need a single number?** 쓰던 ranking scheme은 그대로 쓰되, 순위 옆에 **DS와 RS 결과를 함께 보고**"],
+        0.45, 6.3, 9.1, 0.5, size=10.5)
+
+# ③ Reasoning — 과잉 사고 방지와 step 라벨
 s = content_slide(D1, UQNOTE)
 header(s, "Uncertainty for Stronger and More Efficient Reasoning", 0.25, 1.02, size=16)
 meta(s, "Uncertainty Quantification Tutorial · Artem Shelmanov · 10:55 – 11:25 · Grand Ballroom B2 – B3", 0.5, 1.4)
-y = two_images(s, "p133.jpg", "p139.jpg", None, None)
+y = two_photos(s, "c4.jpg", "c3.jpg")
 header(s, "주요 내용", 0.25, y + 0.02, size=14)
 bullets(s, [
-    "**Preventing overthinking** : checkpoint마다 forced answer로 uncertainty 추정 → 확신하면 즉시 답 (MATH-500 reasoning token 29 ~ 44.5% 절감)",
-    "**BELT** : frozen LLM hidden state probe로 ‘지금 멈춰도 맞나’ 예측 → 52% 절감 · 정확도 손실 없음 (A correct answer can disappear with more reasoning)",
-    "**ReDAct** : Start small, switch to a larger LLM when uncertain → ALFWorld success 80.8% (GPT-5.2 only 78.3%), 15% deferral, cost −64%",
-    "**TTC scaling** : ReProbe로 PRM 대체, uncertain step에서만 branching → **ThinkBooster** toolkit (OpenAI-compatible endpoint) 공개",
+    "**Unsupervised uncertainty scores for preventing overthinking** : Answer agreement · Answer confidence · Confidence + attention → 확신이 들면 stop",
+    "MATH-500 tokens saved : **Certaindex 29%** (same accuracy) · **DEER 44.5%** (87.4 → 89.8%) · **ASAG 36%** (92.2 → 93.0%, Qwen3-8B)",
+    "**How to collect step labels** : reasoning step마다 LLM judge(same LLM 또는 DeepSeek-R1)가 gold answer와 비교해 correct / wrong → probe training set",
+    "이 라벨로 학습한 **ReProbe** (< 10M params)가 PRM(7B)을 대체 : Beam search 71.6 → 76.6% (+5.0 pp), latency overhead 거의 없음",
 ], 0.45, y + 0.4, 9.1, 6.95 - (y + 0.4), size=10.5)
 
-# ② 오전 — Uncertainty in AI Agents
-s = content_slide(D1, "Tutorial: Uncertainty Quantification: From Detecting LLM Hallucinations to Strengthening Reasoning and AI Agents "
-                      "(Shelmanov, Fadeeva, Panov). 원본 : sites.google.com/view/neurips2026-uncertainty")
-header(s, "Uncertainty in AI Agents", 0.25, 1.02, size=16)
-meta(s, "Uncertainty Quantification Tutorial · Artem Shelmanov · 11:25 – 11:50 · Grand Ballroom B2 – B3", 0.5, 1.4)
-y = two_images(s, "p172.jpg", "p184.jpg", None, None)
-header(s, "주요 내용", 0.25, y + 0.02, size=14)
+# ④ Reasoning — ThinkBooster
+s = content_slide(D1, UQNOTE + " ThinkBooster : Smirnov et al. (2026), ACL 2026 System Demonstrations, github.com/IINemo/thinkbooster")
+header(s, "Uncertainty for Stronger and More Efficient Reasoning — ThinkBooster", 0.25, 1.02, size=16)
+meta(s, "Uncertainty Quantification Tutorial · Artem Shelmanov · 10:55 – 11:25 · Grand Ballroom B2 – B3", 0.5, 1.4)
+picture(s, PH + "c2.jpg", 4.95, 1.75, h=2.75, name="현장 사진")
+tb = [("ThinkBooster", "A Unified Framework for Seamless Test-Time Scaling of LLM Reasoning (ACL 2026 Demo)"),
+      ("Strategies · Scorers", "Tree of thought · online best-of-n · majority voting · MUR / PRM · confidence · ReProbe · LLM critic"),
+      ("Endpoint", "OpenAI-compatible API, local LLM · vLLM · OpenRouter 등 지원")]
+for i, (h, b) in enumerate(tb):
+    head_box(s, 0.45, 1.75 + i * 0.95, 4.3, 0.85, h, [b], body_size=9.5)
+header(s, "주요 내용", 0.25, 4.72, size=14)
 bullets(s, [
-    "**Idea 1 · Look it up?** 근거가 충분하면 검색 생략, 불확실하면 재검색 (UALA : tool call 81%↓, EM 32.0 → 38.2%)",
-    "**Idea 2 · Ready to act?** 변경 전 대상·인자 확인 (SAGE-Agent : 꼭 필요한 clarification만, 질문 46%↓)",
-    "**Idea 3 · Meta-model** : b_t = P(correct | observations)를 LLM uncertainty + tool feedback으로 추적",
-    "**Bayesian evidence fusion** : failure detection PRR@0.5 .555 / .338 / .526 (Retrieval / Coding / Interactive, +11 / +15 / +6%)",
-    "**Bayesian control** : costly verification + imperfect checks일 때 ‘verify only when it pays’ (6 LLMs × 9 coding benchmarks)",
-], 0.45, y + 0.4, 9.1, 6.95 - (y + 0.4), size=10.5)
+    "**Dynamic reasoning budget** : vLLM + BELT로 서빙 시 thinking tokens AIME 2025 −36% · MATH-500 −61%, 정확도 유지 (74.2% / 97.0 → 96.0%)",
+    "**Takeaways** : Prevent overthinking (BELT) · Defer when needed (ReDAct) · Score reasoning efficiently (ReProbe) · Branch selectively",
+    "추론 전략을 **같은 프레임워크에서 실행·벤치마킹** (performance-efficiency trade-off) — GitHub IINemo/thinkbooster, MIT license",
+], 0.45, 5.1, 9.1, 1.85, size=10.5)
 
 # =====================================================================
 # 종합
@@ -415,12 +430,12 @@ header(s, "연구 활용 방안 (검토)", 0.25, 2.35)
 table(s, [
     ["12.07 발표 내용", "활용 방향"],
     ["Robustness Analysis (DS · RS, Evidence Strength)", "인지 성능 비교 시 시나리오 구성·집계 방식을 바꿔도 결론이 유지되는지 함께 보고"],
-    ["Probing (RAUQ · UHead), LM-Polygraph", "인지 모델 내부 신호(feature · attention)로 오인식 구간을 탐지하는 가벼운 probe 검토"],
-    ["ReDAct (start small, switch when uncertain)", "평상시 경량 모델, 불확실할 때만 고성능 모델·정밀 판단으로 넘기는 구조"],
-    ["Uncertainty in AI Agents (Bayesian fusion · control)", "인지 모델 uncertainty로 위험 구간 표시, 실차·HIL 재시험은 기대 이득이 클 때만"],
+    ["Coverage-limited 분석 (How often can robustness be tested?)", "시나리오·조건별로 검증 가능한 데이터가 충분한지 먼저 점검하고, 부족한 조건은 결론 보류"],
+    ["Preventing overthinking (uncertainty → stop)", "인지·판단 모듈의 연산을 확신도에 따라 조기 종료해 HIL 실시간성 확보"],
+    ["Step labels + ReProbe (< 10M params)", "주행 로그를 단계별로 자동 라벨링하고 경량 probe로 오류 단계를 탐지"],
 ], 0.45, 2.8, 9.1, [3.6, 5.5], rowh=0.55, size=10, aligns=["l", "l"])
 header(s, "향후 계획", 0.25, 5.75)
-bullets(s, ["12.08 ~ 12.11 참석 세션 중 슬라이드 이미지가 공개·확보된 발표를 일자별 최대 4장으로 추가하고, 활용 방안을 보완"],
+bullets(s, ["12.08 ~ 12.11 참석 세션의 현장 사진을 일자별 최대 4장으로 추가하고, 활용 방안을 보완"],
         0.45, 6.15, 9.1, 0.4, size=11)
 
 # =====================================================================
