@@ -59,58 +59,67 @@ talk_slide(D2, "Early Failure Detection and Intervention in Video Diffusion Mode
            ], hsize=15, h=2.6)
 
 # ---------------------------------------------------------------------
-# 5. 12.09 (수) Oral Sessions — 공개 논문 그림
-D3 = "5. 12.09 (수) Oral Sessions"
-FIG = "논문 그림"
+# 5. 12.09 (수) — NeurIPS 공개 자료(발표 슬라이드 · 포스터)
+D3 = "5. 12.09 (수) Oral · Poster Sessions"
+FIG = "NeurIPS 공개 자료"
 talk_slide(D3, "Quantized Reasoning Models Think They Need to Think Longer, but They Do Not",
            "Orals 2A LLM Training, Scaling & Efficient Reasoning · 16:00 · TikTok Entertainment Center · Meta FAIR",
-           ["quant_fig1.png"], [
-               "추론 모델을 가속기에 배포할 때 쓰는 post-training quantization(PTQ)은 정확도를 낮추면서 chain-of-thought 길이는 오히려 늘림",
-               "양자화 모델 실패의 최대 52%는 중간 단계에서 정답에 도달하고도 최종 답으로 내지 못하는 **overthinking error**임",
-               "full-precision 대비 KL divergence가 큰 위치는 next-token entropy가 높고, 이 위치에서 “wait”, “but”, “alternatively” 같은 overthinking marker를 과도하게 샘플링함",
-               "학습 없이 overthinking marker에 logit penalty만 주어 CoT 길이를 12 ~ 23% 줄이면서 정확도를 유지·개선함 (5개 모델 1.5B ~ 32B, 3개 양자화 방법, 5개 벤치마크), overthinking error는 최대 58% 감소",
-               "가속기용 저비트 양자화 시 정확도뿐 아니라 추론 길이(지연·전력)까지 함께 평가해야 함",
-           ], notes="그림 : arXiv 2606.00206 Figure 1", hsize=13, img_name=FIG)
-talk_slide(D3, "Pruning and Distilling Mixture-of-Experts into Dense Language Models",
-           "Orals 2A LLM Training, Scaling & Efficient Reasoning · 16:15 · TikTok Entertainment Center · KRAFTON · KAIST",
-           ["moe_fig1.png"], [
-               "MoE는 일부 expert만 활성화되지만 모든 expert 파라미터를 메모리에 올려야 해, on-device·단일 GPU 배포에 불리함",
-               "학습된 MoE를 **완전한 dense 모델로 변환**하는 첫 체계적 프레임워크 : expert scoring·선택·grouping → dense FFN으로 concatenation → MoE teacher로부터 knowledge distillation",
-               "7개 scoring × 5개 grouping × 2개 scaling 등 350개 조합(Qwen3-30B-A3B)을 비교한 결과 scoring이 가장 중요하며, diversity-aware scoring(D-optimal)이 일관되게 우수함",
-               "같은 파라미터 수에서 dense-to-dense pruning 대비 평균 정확도 +6.3 pp, 학습 속도 1.6배 (DeepSeek-V2-Lite, GPT-OSS-20B에서도 확인)",
-               "대형 MoE 모델을 차량용 AI 가속기의 메모리 제약에 맞는 dense 모델로 압축하는 실용적 경로로 참고 가능함",
-           ], notes="그림 : arXiv 2605.28207 Figure 1", hsize=14, img_name=FIG)
-talk_slide(D3, "Déjà View: Looping Transformers for Multi-View 3D Reconstruction",
-           "Orals 2B 3D Reconstruction & Behavior Understanding · 16:15 · Darling Harbour Theatre · NVIDIA · ETH Zürich · U. Toronto",
-           ["dv_teaser.png", "dv_method.png"], [
-               "최근 feed-forward 3D 재구성 transformer는 10억 파라미터 이상으로 커지고 있으나, 연속된 layer가 사실상 유사한 연산을 반복한다는 관찰에서 출발함",
-               "단일 transformer block을 K번 반복 적용(looped)해 카메라 pose와 depth를 점진적으로 정제하고, K를 추론 시 연산량 조절 knob으로 사용함",
-               "117M 파라미터로 실내·실외·객체·**주행 장면** 등 5개 벤치마크에서 8 ~ 10배 큰 feed-forward 모델과 동등 이상의 성능을 보임",
-               "같은 데이터·연산에서 step마다 다른 파라미터를 쓰는 변형보다 looped 구조가 우수해, 반복 자체가 다중 시점 3D 재구성에 좋은 inductive bias임을 보임",
-               "연산 예산에 맞춰 품질을 조절하는 경량 구조로, AI 가속기 탑재 인지 모델 설계에 참고 가능함",
-           ], notes="그림 : arXiv 2605.30215 Figure 1, 2", hsize=15, img_name=FIG)
+           ["nq_p12.png", "nq_p21.png"], [
+               "양자화는 on-device 배포를 넘어 대형 모델의 학습·배포 전 과정에 쓰이고 있으나(FP8 · NVFP4 등), 추론 모델에서는 토큰당 비용뿐 아니라 **추론 길이**가 실제 비용을 결정함",
+               "DeepSeek-R1-Distill-Qwen-1.5B(MATH) 기준 AWQ 3-bit 양자화 시 정확도는 85.6% → 47.0%로 떨어지고, CoT 길이는 5,156 → 23,344 토큰으로 4배 이상 늘어남",
+               "실패 원인은 계산 오류가 아니라 정답을 찾은 뒤에도 “Wait”, “But” 등으로 재검토를 반복하는 **overthinking**이며, 이 토큰은 next-token entropy가 높은 위치에서 양자화 영향을 크게 받음",
+               "학습 없이 overthinking 토큰 50개에 logit penalty를 주어 AWQ 3-bit에서 정확도 47.0 → 61.2%, 길이 23.4K → 12.9K로 개선함 (CoT 12 ~ 23% 단축, 정확도 유지 또는 향상)",
+               "가속기용 저비트 양자화 모델은 정확도와 함께 추론 길이(지연·전력)까지 평가 항목에 포함해야 함",
+           ], notes="자료 : NeurIPS 2026 공개 발표 슬라이드 (neurips.cc/virtual/2026/oral/151669)", hsize=13, h=2.45, img_name=FIG)
+talk_slide(D3, "OccStress: Stress-Testing the 4D Occupancy Forecasting Chain",
+           "Sydney Poster Session 3 · 10:00 – 13:00 · Hall 1 – 4 · Hunan Univ. · Horizon Robotics · Oxford · KIT · ETH Zürich",
+           ["no_poster.jpg", "no_find.jpg"], [
+               "카메라·LiDAR → 3D occupancy 인지 → 4D occupancy 예측(world model)으로 이어지는 체인에서, 입력 오류가 미래 예측에 어떻게 전파되는지 검증하는 stress-test 벤치마크임",
+               "21개 corruption 계열(안개·눈·저조도·motion blur·frame loss·beam loss·crosstalk 등) · 61개 severity 설정 · 10,827개 temporal anchor를 nuScenes · Waymo · CARLA에서 구성함",
+               "Upstream track(센서 오류 → 인지 모델 경유)과 Manual track(occupancy 상태 직접 변형)으로 인지 오류와 예측 모델 자체의 민감도를 분리하고, 현재·최근·과거 프레임 중 어디에 오류를 넣는지에 따라 영향을 비교함",
+               "현재 프레임 오류가 가장 치명적이며, clean mIoU가 높다고 corruption 하의 성능 저하가 작지 않고, 오류 원천에 따라 모델 순위가 뒤바뀜",
+               "MILS · HIL 검증 시 clean 정확도만이 아니라 센서 열화 조건과 오류 주입 시점을 체계적으로 바꾸는 stress test 설계에 직접 참고 가능함",
+           ], notes="자료 : NeurIPS 2026 공개 포스터 (neurips.cc/virtual/2026/poster/139118)", hsize=16, h=2.45, img_name=FIG)
+talk_slide(D3, "BEVCA: Physical Camouflage against Multi-View BEV-based 3D Perception",
+           "Sydney Poster Session 4 · 17:00 – 20:00 · Hall 1 – 4 · Harbin Institute of Technology (Shenzhen) · Zhejiang Univ.",
+           ["nb_p2.png", "nb_p6.png"], [
+               "자율주행에서 널리 쓰이는 multi-view BEV 3D 인지 모델이 차량 외장 위장 텍스처(adversarial camouflage)에 얼마나 취약한지 검증한 연구임",
+               "기존 공격은 단일 시점 2D 검출기 대상이었으나, BEVCA는 6개 카메라에 동시에 보이는 하나의 텍스처를 multi-view neural rendering과 BEV feature 기반 loss로 최적화함",
+               "BEVFormer-Base에서 최적화한 텍스처가 다른 BEV 검출·segmentation 모델에도 전이되어 Car AP 0.618 → 0.191 등 평가한 8개 모델 모두에서 가장 낮은 성능을 유발함",
+               "실제 Audi 차량에 텍스처를 입혀 6대 카메라로 촬영한 물리 실험에서 평균 black-box 공격 성공률 51.18%(기존 CNCA 대비 크게 높음)를 보임",
+               "카메라 기반 인지 모델 검증 시 물리적 텍스처·외관 변화에 대한 강건성 시험 항목이 필요함을 보여줌",
+           ], notes="자료 : NeurIPS 2026 공개 발표 슬라이드 (neurips.cc/virtual/2026/poster/155996)", hsize=16, h=2.45, img_name=FIG)
 
 # ---------------------------------------------------------------------
-# 6. 12.10 (목) — 공개 논문 그림
+# 6. 12.10 (목) — NeurIPS 공개 자료(발표 슬라이드 · 포스터)
 D4 = "6. 12.10 (목) Oral · Poster Sessions"
-talk_slide(D4, "probly: Uncertainty-Aware Machine Learning",
-           "Orals 3E Uncertainty Quantification & Calibration · 15:45 · Parkside 1 · LMU Munich · MCML · DFKI",
-           ["probly_fig2.png", "probly_explainer.png"], [
-               "불확실성 정량화(UQ) 방법들이 서로 다른 라이브러리·프레임워크에 흩어져 있어 적용·비교가 어렵다는 문제를 해결하기 위한 Python 패키지임",
-               "기존 모델을 가벼운 transformation으로 uncertainty-aware 모델로 변환함 (PyTorch · scikit-learn · Flax 지원)",
-               "second-order distribution, credal set, conformal prediction 등의 표현을 지원하고, aleatoric · epistemic 불확실성을 분리해 정량화함",
-               "같은 프레임워크로 selective prediction · OOD detection · active learning 벤치마크를 수행하며, 정답 자체가 분포인 first-order data 평가까지 포함함",
-               "MILS 검증환경에서 인지 모델의 불확실성을 표준화된 방식으로 산출·비교하는 도구로 활용을 검토할 수 있음",
-           ], notes="그림 : arXiv 2611.29762 Figure 1, 2", hsize=16, img_name=FIG)
+talk_slide(D4, "Mitigating Confidence Miscalibration in Open-World Semi-Supervised Learning",
+           "Orals 3E Uncertainty Quantification & Calibration · 16:00 · Parkside 1 · Shanxi University",
+           ["nm_p4.png", "nm_p6.png"], [
+               "적은 수의 known class 라벨로 known · novel class가 섞인 데이터를 분류하는 open-world 환경에서는, 모델이 known class에 치우쳐 틀린 예측을 높은 확신도로 내는 **confidence miscalibration**이 발생함",
+               "고정된 confidence threshold를 쓰면 낮게 잡을 때 오분류가, 높게 잡을 때 novel class 누락이 생기는 문제가 있음",
+               "OpenMCM은 known class의 판별 정보를 novel class 공간으로 옮기는 C⁴ 알고리즘(OT mapping)과 class별 threshold를 동적으로 정하는 CATC 전략을 제안함",
+               "두 분포의 후보 집합을 Jaccard 유사도로 결합하는 HRPF로 신뢰도 높은 pseudo-label만 사용하며, CIFAR-10/100 · ImageNet-100에서 전체 정확도 95.2 / 69.1 / 86.9%(기존 대비 +0.8 / +2.3 / +1.6)를 달성함",
+               "미학습 객체가 등장하는 주행 환경에서 인지 모델의 과신을 줄이는 class별 확신도 보정 기법으로 참고 가능함",
+           ], notes="자료 : NeurIPS 2026 공개 발표 슬라이드 (neurips.cc/virtual/2026/oral/153398)", hsize=13, h=2.45, img_name=FIG)
+talk_slide(D4, "Bayesian Backprop as Belief Propagation: Single-Pass Predictive Uncertainty",
+           "Sydney Poster Session 6 · 17:00 – 20:00 · Hall 1 – 4 · Air Force Research Laboratory (AFRL)",
+           ["nbb_p3.png", "nbb_p7.png"], [
+               "Deep ensemble · MC dropout 등 강력한 불확실성 추정 기법은 여러 번의 forward pass가 필요해, 실시간 서비스·임베디드 환경에서 비용이 큼",
+               "**Bayesify** : 기존 신경망의 가중치를 Gaussian belief로, activation을 평균·분산 moment로 바꿔 한 번의 forward pass로 posterior-predictive 불확실성을 계산함",
+               "학습은 역전파를 belief propagation(EP)으로 해석해 moment correction으로 수행하며, dense · conv · residual · adapter 모듈에 wrapper 형태로 적용 가능함",
+               "WRN-28-10(CIFAR-10/100 OOD) 기준 ECE 2.5 → 1.7%(temperature scaling 대비 32% 감소), OOD AUROC 0.87로 ensemble(0.88)에 근접하면서 예측 시간은 ensemble 대비 1.45배, MC dropout 대비 5.52배 빠름",
+               "AI 가속기 탑재 인지 모델에서 추가 연산을 최소화한 불확실성 모니터링 방안으로 검토 가치가 있음",
+           ], notes="자료 : NeurIPS 2026 공개 발표 슬라이드 (neurips.cc/virtual/2026/poster/154383)", hsize=13, h=2.45, img_name=FIG)
 talk_slide(D4, "CausalDriveBench: Evaluating Causal Reasoning in VLA Models for Autonomous Driving",
-           "Sydney Poster Session 6 · 17:00 – 20:00 · Hall 1 – 4 · Fast Code AI · Renesas · IIT Delhi",
-           ["cd_overview.png", "cd_pipeline.png"], [
+           "Sydney Poster Session 6 · 17:00 – 20:00 · Hall 1 – 4 · Fast Code AI · Renesas Electronics · IIT Delhi",
+           ["ncd_poster.jpg", "ncd_find1.jpg"], [
                "주행 VLA 모델이 trajectory와 함께 내놓는 자연어 reasoning이 실제 장면의 인과 구조를 반영하는지 검증하는 벤치마크임",
-               "nuScenes 기반 causal scene graph로 객체를 active · dormant · distractor로 구분해, 눈에 띄는 객체와 인과적으로 중요한 객체를 분리함",
-               "Pearl's Causal Hierarchy 4단계(association · intervention · counterfactual · causal discovery)에 걸친 causal QA 7,285개와 counterfactual trajectory 1,000개로 구성됨",
-               "13개 모델 평가 결과 최고 70.6%, 4개 모델은 random 이하이며, 주행 fine-tuning 후 causal QA가 2 ~ 34 pp 하락함",
-               "causal QA와 trajectory 정확도는 통계적으로 무상관으로, 언어 설명과 실제 주행 계획이 분리되어 있어 설명 기반 안전성 판단에 주의가 필요함",
-           ], notes="그림 : arXiv 2609.32157 Figure 1, 3", hsize=13, img_name=FIG)
+               "nuScenes 850개 장면을 causal scene graph로 만들고 객체를 active · dormant · distractor로 구분해, 눈에 보이는 객체와 인과적으로 중요한 객체를 분리함",
+               "Pearl's Causal Hierarchy(R0 ~ R3)에 걸친 검증된 QA 7,285개와 대안 trajectory 1,000개로 구성하며, 사람 검수와 감사(오류율 0.82%)를 거침",
+               "13개 모델 중 최고 70.6%(Cosmos-Reason2), 4개는 random(45.8%) 이하이며, 같은 backbone도 주행 fine-tuning 후 2.3 ~ 33.7 pp 하락함",
+               "causal QA 정확도와 trajectory 오차는 무상관(r = −0.1)으로, 언어 설명과 실제 주행 계획이 분리되어 있어 설명 기반 안전성 판단에 주의가 필요함",
+           ], notes="자료 : NeurIPS 2026 공개 포스터 (neurips.cc/virtual/2026/poster/139161)", hsize=13, h=2.45, img_name=FIG)
 
 # ---------------------------------------------------------------------
 # 7. 12.11 (금) Workshop — 현장 사진
@@ -159,17 +168,17 @@ s = content_slide("8. 결론 및 시사점")
 header(s, "주요 동향", 0.25, 1.02)
 bullets(s, [
     "**(평가 신뢰성)** 벤치마크 순위·답변을 숫자 하나로 믿지 않고, 데이터 구성·집계 방식 강건성(DS·RS)과 근거 강도, 불확실성을 함께 보고하는 흐름이 강화됨",
-    "**(추론 효율화)** 불확실성 기반 조기 종료, 양자화 시 overthinking 억제, MoE → Dense 압축 등 정확도와 연산·메모리를 함께 최적화하는 연구가 활발함",
-    "**(UQ 실용화)** LM-Polygraph · probly 등 불확실성 산출·평가 도구가 표준화되고, aleatoric · epistemic 구분이 실무 적용 단계로 진입함",
-    "**(자율주행 검증)** NVIDIA PAI-AV · CASCADE · AlpaSim · Halos 등 데이터–시뮬레이션–평가 루프가 오픈소스로 공개되고, closed-loop 평가와 인과 추론 평가가 핵심 과제로 부상함",
+    "**(추론 효율화)** 불확실성 기반 조기 종료, 양자화 시 overthinking 억제, single-pass 불확실성 추정 등 정확도와 연산·지연을 함께 최적화하는 연구가 활발함",
+    "**(UQ 실용화)** LM-Polygraph 등 평가 도구 표준화, class별 confidence calibration(OpenMCM), 한 번의 forward로 불확실성을 계산하는 Bayesify 등 실무 적용 단계로 진입함",
+    "**(자율주행 검증)** 센서 열화 stress test(OccStress), 물리적 적대 텍스처(BEVCA), 인과 추론 평가(CausalDriveBench)와 함께 NVIDIA AlpaSim · Halos 등 closed-loop 평가 도구가 오픈소스로 공개됨",
     "**(국내 위상)** AV 챌린지에서 카카오모빌리티 · 고려대, 네이버, KAIST, 서울대가 수상하여 국내 자율주행 AI 연구 경쟁력을 확인함",
 ], 0.45, 1.42, 9.1, 2.35, size=10.5, ln=112, before=3)
 header(s, "연구 활용 방안 (검토)", 0.25, 3.7)
 table(s, [
     ["적용 분야", "활용 방향"],
-    ["AI 가속기 탑재 모델 경량화", "양자화 시 정확도와 추론 길이(지연·전력)를 함께 평가하고, MoE → Dense · looped 구조 등 메모리 효율 구조를 검토"],
-    ["MILS 검증환경 신뢰성 평가", "시나리오 구성·집계 방식을 바꿔도 결론이 유지되는지(DS·RS) 함께 보고하고, 데이터가 부족한 조건은 결론을 보류"],
-    ["불확실성 기반 안전 모니터링", "LM-Polygraph · probly 등으로 인지 모델 불확실성을 산출해 위험 구간 표시 · 조기 종료 · 재검증 기준으로 활용"],
+    ["AI 가속기 탑재 모델 경량화", "양자화 시 정확도와 추론 길이(지연·전력)를 함께 평가하고, ensemble 대신 single-pass 불확실성 추정으로 연산 부담 절감"],
+    ["MILS 검증환경 신뢰성 평가", "센서 열화 · 오류 주입 시점(OccStress), 외관 변화(BEVCA)를 stress test로 포함하고, 집계 방식을 바꿔도 결론이 유지되는지(DS·RS) 함께 보고"],
+    ["불확실성 기반 안전 모니터링", "class별 confidence calibration과 single-pass 불확실성으로 인지 모델의 과신 구간을 표시하고 조기 종료 · 재검증 기준으로 활용"],
     ["시나리오 검색 · closed-loop 검증", "주행 로그에서 인과 조건 기반으로 시나리오를 검색하고, AlpaSim · Halos 등 오픈 도구로 closed-loop 평가 체계 구축을 검토"],
 ], 0.45, 4.15, 9.1, [2.6, 6.5], rowh=0.55, size=10, aligns=["l", "l"])
 
