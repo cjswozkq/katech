@@ -93,15 +93,15 @@ talk_slide(D3, "BEVCA: Physical Camouflage against Multi-View BEV-based 3D Perce
 # ---------------------------------------------------------------------
 # 6. 12.10 (목) — NeurIPS 공개 자료(발표 슬라이드 · 포스터)
 D4 = "6. 12.10 (목) Oral · Poster Sessions"
-talk_slide(D4, "Mitigating Confidence Miscalibration in Open-World Semi-Supervised Learning",
-           "Orals 3E Uncertainty Quantification & Calibration · 16:00 · Parkside 1 · Shanxi University",
-           ["nm_p4.png", "nm_p6.png"], [
-               "적은 수의 known class 라벨로 known · novel class가 섞인 데이터를 분류하는 open-world 환경에서는, 모델이 known class에 치우쳐 틀린 예측을 높은 확신도로 내는 **confidence miscalibration**이 발생함",
-               "고정된 confidence threshold를 쓰면 낮게 잡을 때 오분류가, 높게 잡을 때 novel class 누락이 생기는 문제가 있음",
-               "OpenMCM은 known class의 판별 정보를 novel class 공간으로 옮기는 C⁴ 알고리즘(OT mapping)과 class별 threshold를 동적으로 정하는 CATC 전략을 제안함",
-               "두 분포의 후보 집합을 Jaccard 유사도로 결합하는 HRPF로 신뢰도 높은 pseudo-label만 사용하며, CIFAR-10/100 · ImageNet-100에서 전체 정확도 95.2 / 69.1 / 86.9%(기존 대비 +0.8 / +2.3 / +1.6)를 달성함",
-               "미학습 객체가 등장하는 주행 환경에서 인지 모델의 과신을 줄이는 class별 확신도 보정 기법으로 참고 가능함",
-           ], notes="자료 : NeurIPS 2026 공개 발표 슬라이드 (neurips.cc/virtual/2026/oral/153398)", hsize=13, h=2.45, img_name=FIG)
+talk_slide(D4, "Invited Talk : The Future of AI Evaluation",
+           "Sydney Invited Talk · 14:00 – 15:00 · TikTok Entertainment Center · José Hernández-Orallo (Univ. of Cambridge, CFI)",
+           ["sns_1210_orallo.jpg", "sns_1210_posterhall.jpg"], [
+               "AI 평가가 특정 벤치마크의 평균 점수에서 벗어나, 모델의 **능력·성향 프로파일**을 측정하고 과제 요구 수준과 비교해 성능과 위험을 예측·설명하는 방향으로 바뀌고 있음을 강조함",
+               "평균 점수가 같은 두 모델도 서로 다른 과제에서 실패할 수 있으므로, 개별 사례에서의 동작을 예측할 수 있는 평가가 진정한 목표임",
+               "새로운 난제로 검증 가능한 고난도 과제 구성의 어려움, 현실적이면서 안전하게 격리된 테스트 환경(sandbox) 구축의 한계, 지속 학습하는 모델, 평가를 인지해 성능을 숨기는 sandbagging · judge 조작을 제시함",
+               "AI는 불완전하다는 전제에서 근거 기반의 red line과 상시 모니터링, scaling law · supervision의 재정립, 평가 자동화 수준의 적절한 선택이 필요하다고 제안함",
+               "MILS 검증에서도 단일 합격 점수보다 시나리오 난이도별 능력 프로파일과 실패 사례 중심의 평가 체계가 필요함을 시사함",
+           ], notes="사진 : 참석자 후기 블로그(proflead.dev, 2026.12.13) 게시 현장 사진 — 초청강연 무대, 12.10 포스터 홀. 초록 : neurips.cc 초청강연 페이지", hsize=16, h=2.45, img_name="현장 사진")
 talk_slide(D4, "Bayesian Backprop as Belief Propagation: Single-Pass Predictive Uncertainty",
            "Sydney Poster Session 6 · 17:00 – 20:00 · Hall 1 – 4 · Air Force Research Laboratory (AFRL)",
            ["nbb_p3.png", "nbb_p7.png"], [
@@ -167,9 +167,9 @@ talk_slide(D5, "Physical AI AV Reasoning Challenge · NVIDIA Halos",
 s = content_slide("8. 결론 및 시사점")
 header(s, "주요 동향", 0.25, 1.02)
 bullets(s, [
-    "**(평가 신뢰성)** 벤치마크 순위·답변을 숫자 하나로 믿지 않고, 데이터 구성·집계 방식 강건성(DS·RS)과 근거 강도, 불확실성을 함께 보고하는 흐름이 강화됨",
+    "**(평가 신뢰성)** 평균 점수 하나 대신 능력 프로파일 · 근거 강도 · 집계 방식 강건성(DS·RS) · 불확실성을 함께 보고하는 흐름이 강화됨 (초청강연 The Future of AI Evaluation)",
     "**(추론 효율화)** 불확실성 기반 조기 종료, 양자화 시 overthinking 억제, single-pass 불확실성 추정 등 정확도와 연산·지연을 함께 최적화하는 연구가 활발함",
-    "**(UQ 실용화)** LM-Polygraph 등 평가 도구 표준화, class별 confidence calibration(OpenMCM), 한 번의 forward로 불확실성을 계산하는 Bayesify 등 실무 적용 단계로 진입함",
+    "**(UQ 실용화)** LM-Polygraph 등 평가 도구 표준화, 한 번의 forward로 불확실성을 계산하는 Bayesify 등 실무 적용 단계로 진입함",
     "**(자율주행 검증)** 센서 열화 stress test(OccStress), 물리적 적대 텍스처(BEVCA), 인과 추론 평가(CausalDriveBench)와 함께 NVIDIA AlpaSim · Halos 등 closed-loop 평가 도구가 오픈소스로 공개됨",
     "**(국내 위상)** AV 챌린지에서 카카오모빌리티 · 고려대, 네이버, KAIST, 서울대가 수상하여 국내 자율주행 AI 연구 경쟁력을 확인함",
 ], 0.45, 1.42, 9.1, 2.35, size=10.5, ln=112, before=3)
@@ -178,7 +178,7 @@ table(s, [
     ["적용 분야", "활용 방향"],
     ["AI 가속기 탑재 모델 경량화", "양자화 시 정확도와 추론 길이(지연·전력)를 함께 평가하고, ensemble 대신 single-pass 불확실성 추정으로 연산 부담 절감"],
     ["MILS 검증환경 신뢰성 평가", "센서 열화 · 오류 주입 시점(OccStress), 외관 변화(BEVCA)를 stress test로 포함하고, 집계 방식을 바꿔도 결론이 유지되는지(DS·RS) 함께 보고"],
-    ["불확실성 기반 안전 모니터링", "class별 confidence calibration과 single-pass 불확실성으로 인지 모델의 과신 구간을 표시하고 조기 종료 · 재검증 기준으로 활용"],
+    ["불확실성 기반 안전 모니터링", "single-pass 불확실성 추정으로 인지 모델의 과신 구간을 표시하고, 조기 종료 · 재검증 기준으로 활용"],
     ["시나리오 검색 · closed-loop 검증", "주행 로그에서 인과 조건 기반으로 시나리오를 검색하고, AlpaSim · Halos 등 오픈 도구로 closed-loop 평가 체계 구축을 검토"],
 ], 0.45, 4.15, 9.1, [2.6, 6.5], rowh=0.55, size=10, aligns=["l", "l"])
 

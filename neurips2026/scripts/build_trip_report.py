@@ -301,10 +301,10 @@ table(s, [
     ["12.07 (월)", "From Scores to Evidence · Uncertainty Quantification · From Heuristics to Guarantees", "3장"],
     ["12.08 (화)", "Poster Session 1 · 2 (3D Gaussian Splatting, MLLM visual representation, video diffusion)", "4장"],
     ["12.09 (수)", "Orals 2A · Poster Session 3 · 4 (Quantized Reasoning, OccStress, BEVCA)", "5장"],
-    ["12.10 (목)", "Orals 3E Uncertainty Quantification · Poster Session 6 (Single-Pass UQ, CausalDriveBench)", "6장"],
+    ["12.10 (목)", "Invited Talk The Future of AI Evaluation · Poster Session 6 (Single-Pass UQ, CausalDriveBench)", "6장"],
     ["12.11 (금)", "Workshop World Models in Physical AI (NVIDIA AV Data Challenges)", "7장"],
 ], 0.65, 4.65, 8.7, [1.2, 6.5, 1.0], rowh=0.33, size=10, aligns=["ctr", "l", "ctr"])
-s.notes_slide.notes_text_frame.text = "12.07 · 12.08 · 12.11은 현장 촬영 사진, 12.09 · 12.10은 NeurIPS 공식 사이트(neurips.cc)에 공개된 발표 슬라이드 · 포스터로 구성."
+s.notes_slide.notes_text_frame.text = "12.07 · 12.08 · 12.11은 직접 촬영 사진, 12.10 초청강연은 참석자 후기 블로그의 현장 사진, 나머지 12.09 · 12.10은 NeurIPS 공식 사이트(neurips.cc)에 공개된 발표 슬라이드 · 포스터로 구성."
 
 # ---------------------------------------------------------------------
 # 2. NeurIPS 2026 소개
