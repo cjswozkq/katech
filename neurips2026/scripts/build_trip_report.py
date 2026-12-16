@@ -285,8 +285,8 @@ for sh in cov.shapes:
 s = content_slide("1. 출장 개요")
 header(s, "출장 목적", 0.25, 1.02)
 bullets(s, [
-    "AI 모델 평가 신뢰성(benchmark robustness)과 **Uncertainty Quantification (UQ)** 분야 최신 연구 동향 조사",
-    "자율주행 인지 모델 검증(카메라 HIL 장시간 주행시험 등)에 활용할 평가·검증 기법 정보 수집",
+    "SDV용 AI 가속기 기반 자율주행 AI 모델의 구동 안전성 및 성능 평가 관련 최신 연구 동향 조사",
+    "MILS 기반 검증환경에 활용할 AI 모델 신뢰성 평가, 불확실성 정량화(UQ), 추론 효율화 기법 정보 수집",
 ], 0.45, 1.42, 9.1, 0.75, size=12)
 header(s, "출장지", 0.25, 2.22)
 bullets(s, [
@@ -299,12 +299,12 @@ header(s, "학회 참석 일정 (2026.12.07 ~ 12.11)", 0.25, 4.2)
 table(s, [
     ["일자", "주요 내용", "보고서"],
     ["12.07 (월)", "From Scores to Evidence · Uncertainty Quantification · From Heuristics to Guarantees", "3장"],
-    ["12.08 (화)", "(추가 예정)", ""],
-    ["12.09 (수)", "(추가 예정)", ""],
-    ["12.10 (목)", "(추가 예정)", ""],
-    ["12.11 (금)", "(추가 예정)", ""],
+    ["12.08 (화)", "Poster Session 1 · 2 (3D Gaussian Splatting, MLLM visual representation, video diffusion)", "4장"],
+    ["12.09 (수)", "Orals 2A · 2B (Efficient Reasoning, MoE → Dense, Looped Transformer 3D)", "5장"],
+    ["12.10 (목)", "Orals 3E Uncertainty Quantification · Poster Session 6 (CausalDriveBench)", "6장"],
+    ["12.11 (금)", "Workshop World Models in Physical AI (NVIDIA AV Data Challenges)", "7장"],
 ], 0.65, 4.65, 8.7, [1.2, 6.5, 1.0], rowh=0.33, size=10, aligns=["ctr", "l", "ctr"])
-s.notes_slide.notes_text_frame.text = "12.08 이후 일정은 참석 후 표에 채워 넣음. 일자별 상세는 '일자 구분' 슬라이드부터 이어짐."
+s.notes_slide.notes_text_frame.text = "12.08 · 12.11은 현장 촬영 사진, 12.09 · 12.10은 공개 논문(arXiv) 그림으로 구성."
 
 # ---------------------------------------------------------------------
 # 2. NeurIPS 2026 소개
@@ -325,12 +325,14 @@ hl = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.6), Inches(2.6), Inches(2.
 hl.fill.background(); hl.line.color.rgb = rgb(ORANGE); hl.line.width = Pt(2); hl.name = "참석지 강조"
 hl._element.remove(hl._element.find(qn("p:style")))
 header(s, "개최장소", 0.25, 3.95)
-bullets(s, ["ICC Sydney (Darling Harbour), Sydney, Australia"], 0.45, 4.35, 9.1, 0.35, size=12)
+bullets(s, ["ICC Sydney (Darling Harbour), Sydney, Australia"], 0.45, 4.35, 5.6, 0.35, size=12)
 header(s, "개최일정", 0.25, 4.8)
-bullets(s, ["2026.12.06 ~ 12.12 (시드니 메인) · 본 출장 참석 12.07 ~ 12.11"], 0.45, 5.2, 9.1, 0.35, size=12)
-header(s, "참석 세션 선정 기준", 0.25, 5.65)
-bullets(s, ["Evaluation reliability, Uncertainty Quantification, AI Agents 등 자율주행 인지·검증 연구와 연결되는 세션 위주"],
-        0.45, 6.05, 9.1, 0.6, size=12)
+bullets(s, ["2026.12.06 ~ 12.12 (시드니 메인)", "본 출장 참석 12.07 ~ 12.11"], 0.45, 5.2, 5.6, 0.5, size=12)
+header(s, "참석 세션 선정 기준", 0.25, 5.85, w=5.8)
+bullets(s, ["AI 모델 신뢰성 평가 · UQ · 추론 효율화 · 자율주행 검증(AV Challenge) 등 SDV · MILS 검증 연구와 연결되는 세션 위주"],
+        0.45, 6.25, 5.6, 0.7, size=11)
+_r = 2.0
+picture(s, "/tmp/claude-0/s/383085449531/scratchpad/rep/photos2/c_5beb4183.jpg", 6.25, 4.0, w=3.3, h=3.3 / _r, name="현장 사진")
 
 
 # =====================================================================
@@ -419,24 +421,7 @@ bullets(s, [
     "추론 전략을 **같은 프레임워크에서 실행·벤치마킹** (performance-efficiency trade-off) — GitHub IINemo/thinkbooster, MIT license",
 ], 0.45, 5.1, 9.1, 1.85, size=10.5)
 
-# =====================================================================
-# 종합
-s = content_slide("종합. 시사점 및 활용 방안", "12.07 기준. 12.08 이후 내용을 추가하면서 갱신.")
-header(s, "12.07 공통 메시지", 0.25, 1.02)
-box(s, 0.45, 1.45, 9.1, 0.7, ["From Scores to Evidence",
-                              "순위든 답이든, 숫자 하나를 그대로 믿지 말고 근거의 강도와 불확실성을 함께 따져야 함"],
-    fill=TEAL, size=11, color="FFFFFF", bold_first=True, first_size=14)
-header(s, "연구 활용 방안 (검토)", 0.25, 2.35)
-table(s, [
-    ["12.07 발표 내용", "활용 방향"],
-    ["Robustness Analysis (DS · RS, Evidence Strength)", "인지 성능 비교 시 시나리오 구성·집계 방식을 바꿔도 결론이 유지되는지 함께 보고"],
-    ["Coverage-limited 분석 (How often can robustness be tested?)", "시나리오·조건별로 검증 가능한 데이터가 충분한지 먼저 점검하고, 부족한 조건은 결론 보류"],
-    ["Preventing overthinking (uncertainty → stop)", "인지·판단 모듈의 연산을 확신도에 따라 조기 종료해 HIL 실시간성 확보"],
-    ["Step labels + ReProbe (< 10M params)", "주행 로그를 단계별로 자동 라벨링하고 경량 probe로 오류 단계를 탐지"],
-], 0.45, 2.8, 9.1, [3.6, 5.5], rowh=0.55, size=10, aligns=["l", "l"])
-header(s, "향후 계획", 0.25, 5.75)
-bullets(s, ["12.08 ~ 12.11 참석 세션의 현장 사진을 일자별 최대 4장으로 추가하고, 활용 방안을 보완"],
-        0.45, 6.15, 9.1, 0.4, size=11)
+exec(open("/tmp/claude-0/s/383085449531/scratchpad/rep/days_rest.py").read())
 
 # =====================================================================
 # 양식 (숨김) — 일자별 발표 추가용
